@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0c0d10;
+  --color-panel: #14161b;
+  --color-panel2: #1a1d23;
+  --color-line: #262a32;
+  --color-fg: #eceef1;
+  --color-muted: #8a909b;
+  --color-signal: #ff6a2b;
+  --color-signal-soft: #ff6a2b22;
+  --color-mint: #3ddc97;
+  --color-amber: #ffb547;
+  --color-rose: #ff5470;
+  --color-sky: #5cc8ff;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+html, body { background: var(--color-ink); color: var(--color-fg); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* Signal grid backdrop */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, #ffffff08 1px, transparent 1px),
+    linear-gradient(to bottom, #ffffff08 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Pulse ring for live elements */
+@keyframes pulse-ring { 0% { transform: scale(.6); opacity: .9 } 100% { transform: scale(2.2); opacity: 0 } }
+.pulse-dot { position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: var(--color-signal); }
+.pulse-dot::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: var(--color-signal); animation: pulse-ring 1.6s ease-out infinite; }
+.pulse-dot.mint, .pulse-dot.mint::after { background: var(--color-mint); }
+
+@keyframes bump { 0% { transform: scale(1) } 40% { transform: scale(1.18) } 100% { transform: scale(1) } }
+.bump { animation: bump .35s ease-out; }
+
+input, select { color-scheme: dark; }
